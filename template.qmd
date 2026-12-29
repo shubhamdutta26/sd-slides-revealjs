@@ -37,7 +37,13 @@ knitr:
 ```{r}
 #| label: setup
 
+library(tidyr)
+library(dplyr)
 library(ggplot2)
+library(ggtext)
+library(gt)
+library(pheatmap)
+library(drc)
 
 systemfonts::register_variant(
   name = "IBMPlexMono Medium",
@@ -45,17 +51,17 @@ systemfonts::register_variant(
   weight = "medium"
 )
 
-bg_color <- "#ECECEC"
-fg_color <- "#2E2E2E"
+bg_color <- "#ECEFF4"
+fg_color <- "#3B4252"
 
 sd_cols <- c(
-    `green`   = "#00a5a6",
-    `pink`    = "#e03d90",
-    `orange`  = "#fc6538",
-    `purple`  = "#6a3ecb",
-    `blue`    = "#0058dc",
-    `brown`   = "#a75237"
-  )
+  `green` = "#00a5a6",
+  `pink` = "#e03d90",
+  `orange` = "#fc6538",
+  `purple` = "#6a3ecb",
+  `blue` = "#0058dc",
+  `brown` = "#a75237"
+)
 
 theme_custom <- function(base_size = 14) {
   theme_bw(base_size = base_size) +
@@ -63,6 +69,7 @@ theme_custom <- function(base_size = 14) {
       plot.background = element_rect(fill = bg_color, color = NA),
       plot.margin = unit(c(0.5, 0.5, 0.5, 0.5), "cm"),
       panel.background = element_rect(fill = "white"),
+      plot.title = element_markdown(family = "Montserrat", size = 30),
       text = element_text(family = "IBMPlexMono Medium"),
       legend.text = element_markdown(),
       axis.title.x = element_markdown(),

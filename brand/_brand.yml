@@ -1,20 +1,19 @@
 color:
   palette:
-    light: "#ECECEC"
-    darkgray: "#474747"
-    dark: "#2E2E2E"
-  foreground: dark
-  background: light
-  primary: dark
+    nord-light: "#ECEFF4"
+    nord-dark: "#3B4252"
+  foreground: nord-dark
+  background: nord-light
+  primary: nord-dark
 
 typography:
   fonts:
     - family: Montserrat
       source: google
-    - family: Libertinus Sans
+    - family: IBM Plex Mono
       source: google
     - family: Fira Code
       source: google
-  base: Libertinus Sans
+  base: IBM Plex Mono
   headings: Montserrat
   monospace: Fira Code
